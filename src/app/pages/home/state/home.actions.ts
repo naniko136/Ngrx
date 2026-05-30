@@ -10,3 +10,7 @@ export const loadProductsError = createAction(
   '[home page] load products error',
   props<{ error: string }>(),
 );
+
+export const setSearch = createAction('[home page] set search', props<{ search: string }>());
+export const setBrand = createAction('[home page] set brand', props<{ brand: string }>());
+export const setCategory = createAction('[home page] set category', props<{ category: string }>());

@@ -1,1 +1,70 @@
-<p>cart works!</p>
+<div class="container">
+  <!-- @if (mainService.loading()) {
+    <div class="loader-wrapper">
+      <div class="spinner"></div>
+      <p>Loading...</p>
+    </div>
+  } @else { -->
+  @if (items$ | async; as items) {
+    @if (items.length === 0) {
+      <p>🛒 Cart is empty</p>
+    } @else {
+      <div class="products">
+        @for (item of items; track item.product.id) {
+          <div class="product-card">
+            <img [src]="item.product.thumbnail" [alt]="item" />
+
+            <h3>{{ item.product.title | titlecase }}</h3>
+            <p class="description">
+              {{ item.product.description }}
+            </p>
+
+            <div class="bottom">
+              <span class="price">${{ item.product.price }}</span>
+              <div class="btnQtydiv">
+                <button class="btn decreasebtn" (click)="decrease(item.product.id)">-</button>
+                <p>
+                  {{ item.quantity }}
+                </p>
+                <button class="btn increasebtn" (click)="increase(item.product.id)">+</button>
+              </div>
+              <p class="price">sum: {{ item.product.price * item.quantity }}</p>
+              <button class="removebtn" (click)="removeCart(item.product.id)">remove cart</button>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  }
+  <!-- } -->
+
+  <!--
+    <div class="products" *ngFor="let item of cart$ | async">
+      <div class="product-card">
+        <img [src]="item.thumbnail" [alt]="item" />
+
+        <h3>{{ item.title | titlecase }}</h3>
+        <p class="description">
+          {{ item.description }}
+        </p>
+
+        <div class="bottom">
+          <span class="price">${{ item.price }}</span>
+          <div class="btnQtydiv">
+            <button class="btn decreasebtn" (click)="decrease(item.id)">-</button>
+            <p>
+              {{ item.quantity }}
+            </p>
+            <button class="btn increasebtn" (click)="increase(item.id)">+</button>
+          </div>
+          <p class="price">sum: {{ item.price * item.quantity }}</p>
+          <button class="removebtn" (click)="apiService.removeFromCart(item.id)">
+            remove cart
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+  <button (click)="apiService.clearCart()">Clear Cart</button>
+</div> -->
+</div>

@@ -1,1 +1,40 @@
-<p>header works!</p>
+<div class="container">
+  <div class="logo" routerLink="/"></div>
+
+  <nav>
+    <ul class="nav-menu">
+      <li>
+        <a
+          class="nav-item"
+          routerLink="/"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          >Home</a
+        >
+      </li>
+      <li>
+        <a class="nav-item cart-icon" routerLink="/cart" routerLinkActive="active"
+          >🛒
+          @if (count$ | async; as count) {
+            <span class="badge">{{ count }}</span>
+          }
+        </a>
+      </li>
+
+      @if (isLoggedIn$ | async) {
+        <li>
+          <a class="nav-item" (click)="logOut()">Log Out</a>
+        </li>
+      } @else {
+        <div class="auth">
+          <li>
+            <a class="nav-item" routerLink="log-in" routerLinkActive="active">Log In</a>
+          </li>
+          <li>
+            <a class="nav-item" routerLink="register" routerLinkActive="active">Register</a>
+          </li>
+        </div>
+      }
+    </ul>
+  </nav>
+</div>

@@ -1,6 +1,13 @@
-import { createReducer, on } from "@ngrx/store";
-import { loadProducts, loadProductsError, loadProductsSuccess } from "./home.actions";
-import { initialHomeState } from "./home.state";
+import { createReducer, on } from '@ngrx/store';
+import {
+  loadProducts,
+  loadProductsError,
+  loadProductsSuccess,
+  setBrand,
+  setCategory,
+  setSearch,
+} from './home.actions';
+import { initialHomeState } from './home.state';
 
 export const homeReducer = createReducer(
   initialHomeState,
@@ -17,5 +24,17 @@ export const homeReducer = createReducer(
     ...state,
     loading: false,
     error: action.error,
+  })),
+  on(setSearch, (state, { search }) => ({
+    ...state,
+    search,
+  })),
+  on(setBrand, (state, { brand }) => ({
+    ...state,
+    brand,
+  })),
+  on(setCategory, (state, { category }) => ({
+    ...state,
+    category,
   })),
 );

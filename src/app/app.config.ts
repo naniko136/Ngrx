@@ -7,18 +7,18 @@ import { provideState, provideStore } from '@ngrx/store';
 import { homeReducer } from './pages/home/state/home.reducer';
 import { provideEffects } from '@ngrx/effects';
 import { HomeEffects } from './pages/home/state/home.effects';
+import { DetailsEffects } from './pages/details/state/details.effects';
+import { detailsReducer } from './pages/details/state/details.reducer';
+import { cartReducer } from './pages/cart/state/cart.reducer';
+import { AppReducer } from './state/app.state';
+import { AuthEffects } from './auth/state/auth.effects';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     provideHttpClient(),
-    // provideStore(),
-    // provideState({ name: 'home', reducer: homeReducer }),
-    provideStore({
-      home: homeReducer,
-    }),
-    provideEffects([HomeEffects]),
-    // provideStoreDevtools({ maxAge: 25, logOnly: false }),
+    provideStore(AppReducer),
+    provideEffects([HomeEffects, DetailsEffects, AuthEffects]),
   ],
 };

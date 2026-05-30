@@ -1,24 +1,30 @@
+<app-search></app-search>
+
 <div class="container">
   @if (loading$ | async) {
-    <p>Loading...</p>
+    <div class="loader-wrapper">
+      <p>Loading...</p>
+    </div>
   } @else if (error$ | async) {
     <p>Error: {{ error$ | async }}</p>
   } @else {
-    @for (product of products$ | async; track product.id) {
-      <div class="product-card">
-        <img [src]="product.thumbnail" [alt]="product.title" />
+    <div class="products">
+      @for (product of products$ | async; track product.id) {
+        <div class="product-card">
+          <img [src]="product.thumbnail" [alt]="product.title" />
 
-        <h3>{{ product.title | titlecase }}</h3>
-        <p class="description">
-          {{ product.description }}
-        </p>
+          <h3>{{ product.title | titlecase }}</h3>
+          <p class="description">
+            {{ product.description }}
+          </p>
 
-        <div class="bottom">
-          <span class="price">${{ product.price }}</span>
-          <button class="btn addbtn">Add to Cart</button>
-          <button class="btn detailsbtn">Details</button>
+          <div class="bottom">
+            <span class="price">${{ product.price }}</span>
+            <button class="btn addbtn" (click)="addToCart(product)">Add to Cart</button>
+            <button class="btn detailsbtn" (click)="goToDetails(product.id)">Details</button>
+          </div>
         </div>
-      </div>
-    }
+      }
+    </div>
   }
 </div>
